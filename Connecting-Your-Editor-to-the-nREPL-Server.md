@@ -1,21 +1,30 @@
-# Starting and Connecting to the nREPL Server
-
 ## Start the nREPL server
 
-The following instructions assume you are running in a virtual environment where the project is installed as an editable package. This is indicated by the environment name prefix in your command prompt, such as `<venv>` in the examples below.
+The following instructions are assumed to be executed in Notebook cells running the Basilisp Kernel, as indicated by the `[n]:` prefix.
 
-- Specify a fixed port with `--port`
-```shell
-(<venv>) $ basilisp nrepl-server --port 9999
-nREPL server started on port 9999 on host 127.0.0.1 - nrepl://127.0.0.1:9999
+First load the nREPL server namespace
+
+```clojure
+[n]: (require '[basilisp-kernel.nrepl-server :as nrepl-server])
+```
+
+Then, you can start the nREPL server
+
+- Specify a fixed port with `:port`
+```clojure
+[n]: (def server (server-start {:port 9998})) 
+nREPL server started on port 9998 on host 127.0.0.1 - nrepl://127.0.0.1:9998
+#'user/server
 ```
 
 - Use a random available port
-```shell
-(<venv>) $ basilisp nrepl-server
-nREPL server started on port 50398 on host 127.0.0.1 - nrepl://127.0.0.1:50398
+```clojure
+[n]: (def server (server-start {})) 
+nREPL server started on port 54482 on host 127.0.0.1 - nrepl://127.0.0.1:54482
+#'user/server
 ```
-### Connect to the nREPL Server
+
+## Connect to the nREPL Server
 
 > [!NOTE]
 > While it’s not necessary to open the project in your editor to connect to the nREPL server, doing so simplifies setup. 
@@ -28,13 +37,13 @@ Both [Emacs/CIDER](https://docs.cider.mx/cider/platforms/basilisp.html) and [VSC
 
 To connect
 
-#### CIDER (Emacs)
+### CIDER (Emacs)
 
-1. Run `M-x cider-connect-clj`
+1. Run `M-x cider-connect-clj`.
 2. Select `localhost`.
 3. Enter the port number from the nREPL server output.
 
-#### Calva (VSCode)
+### Calva (VSCode)
 
 1. Press `Ctrl-Shift-P` to open the Command Palette.
 2. Select `Calva: Connect to a Running REPL Server, not in your project`>`basilisp`.
@@ -46,27 +55,21 @@ To connect
 
 Alternatively, to simplify connection, configure the nREPL server to create a `.nrepl-port` file next to `basilisp.edn`. Editors can detect this file and automatically connect using the port it specifies.
 
-- Using `--port-filepath`
+- Using `:dir`
 
-```shell
-(<venv>) $ basilisp nrepl-server --port-filepath <path to the project basilisp.edn folder>/.nrepl-port
-nREPL server started on port 62904 on host 127.0.0.1 - nrepl://127.0.0.1:62904
+```clojure
+[n]: (def server (server-start {:dir "<path/to/project-directory-where-basilisp-edn-resides>"})) 
+nREPL server started on port 54972 on host 127.0.0.1 - nrepl://127.0.0.1:54972
+#'user/server
 ```
 
-- Starting from the project directory
+A `.nrepl-port` file should now be created in the project directory (`<path/to/project-directory-where-basilisp-edn-resides>`) containing the port number.
 
-If you start the server in the directory containing `basilisp.edn`, the `.nrepl-port` file will be created there automatically:
-
-```shell
-(<venv>) $ basilisp nrepl-server
-nREPL server started on port 50398 on host 127.0.0.1 - nrepl://127.0.0.1:50398
-```
-
-Editor Connections with `.nrepl-port`
+Connect through your editor
 
 #### CIDER (Emacs)
 
-1. Run `M-x cider-connect-clj`
+1. Run `M-x cider-connect-clj`.
 2. Select `localhost`.
 3. Select the `<project-dir>:<port number>` option.
 
