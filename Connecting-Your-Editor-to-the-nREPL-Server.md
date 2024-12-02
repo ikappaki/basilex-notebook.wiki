@@ -5,7 +5,7 @@ The following instructions are assumed to be executed in Notebook cells running 
 First load the nREPL server namespace
 
 ```clojure
-[n]: (require '[basilisp-kernel.nrepl-server :as nrepl-server])
+[n]: (require '[basilisp-kernel.nrepl-server :refer [server-start]])
 ```
 
 Then, you can start the nREPL server
