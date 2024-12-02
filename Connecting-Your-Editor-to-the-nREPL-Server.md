@@ -19,7 +19,7 @@ nREPL server started on port 9998 on host 127.0.0.1 - nrepl://127.0.0.1:9998
 
 - Use a random available port
 ```clojure
-[n]: (def server (server-start {})) 
+[n]: (def server (server-start)) 
 nREPL server started on port 54482 on host 127.0.0.1 - nrepl://127.0.0.1:54482
 #'user/server
 ```
